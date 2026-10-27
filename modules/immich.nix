@@ -43,7 +43,7 @@ in {
     };
   };
 
-  services.caddy.virtualHosts."${domain}".extraConfig = ''
-    reverse_proxy http://${toString config.services.immich.host}:${toString config.services.immich.port}
+  services.caddy.virtualHosts."${domain}".extraConfig = with config.services.immich; ''
+    reverse_proxy http://${toString host}:${toString port}
   '';
 }

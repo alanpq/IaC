@@ -124,6 +124,11 @@
   #   local heardle all peer map=heardle-users
   # '';
 
+  services.postgresql.identMap = ''
+    postgres  postgres  postgres   # baseline (keep so the postgres OS user still works)
+    postgres  root      postgres   # allow OS root to be the postgres superuser
+  '';
+
   services.caddy = {
     enable = true;
     # cloudflare covers us ssl-wise, we just need self signed certs

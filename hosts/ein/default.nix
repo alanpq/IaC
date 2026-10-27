@@ -20,8 +20,17 @@
     settings = {
       experimental-features = ["nix-command" "flakes"];
       warn-dirty = false;
+
+      substituters = [
+        "https://cache.flox.dev"
+      ];
+
+      trusted-public-keys = [
+        "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
+      ];
     };
   };
+  nixpkgs.config.cudaSupport = true;
   documentation.nixos.enable = false;
   # sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
   boot = {
@@ -59,6 +68,11 @@
       enable = true;
       webuiPort = 9111;
       group = "media";
+    };
+    jellyfin.hardwareAcceleration = {
+      enable = true;
+      type = "nvenc";
+      device = "/dev/dri/by-path/pci-0000:01:00.0-render";
     };
   };
   users.groups.media = {};

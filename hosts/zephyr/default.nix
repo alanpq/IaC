@@ -49,6 +49,7 @@
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "server";
+    extraSetFlags = ["--ssh"];
   };
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;

@@ -29,6 +29,17 @@
     };
   };
 
+  services.prometheus.scrapeConfigs = [
+    {
+      job_name = "ein-node";
+      static_configs = [
+        {
+          targets = ["ein:9100"];
+        }
+      ];
+    }
+  ];
+
   virtualisation.podman = {
     enable = true;
     # Create the default bridge network for podman

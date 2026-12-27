@@ -45,6 +45,9 @@
   };
   sops.defaultSopsFile = ./secrets.yaml;
 
+  systemd.network.wait-online.enable = false;
+  boot.initrd.systemd.network.wait-online.enable = false;
+
   services = {
     prowlarr = {
       enable = true;

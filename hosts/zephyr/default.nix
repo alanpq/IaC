@@ -6,7 +6,9 @@
   inputs,
   system,
   ...
-}: {
+}: let
+  einExporters = inputs.self.nixosConfigurations.ein.config.services.prometheus.exporters;
+in {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
@@ -34,7 +36,7 @@
       job_name = "ein-node";
       static_configs = [
         {
-          targets = ["ein:9100"];
+          targets = ["ein:${toString einExporters.node.port}"];
         }
       ];
     }
@@ -42,7 +44,7 @@
       job_name = "ein-gpu";
       static_configs = [
         {
-          targets = ["ein:9835"];
+          targets = ["ein:${toString einExporters.nvidia-gpu.port}"];
         }
       ];
     }

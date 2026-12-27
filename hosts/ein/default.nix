@@ -36,6 +36,15 @@
     };
   };
   nixpkgs.config.cudaSupport = true;
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) [
+      "cuda_cudart"
+      "cuda_nvcc"
+      "cuda_cccl"
+      "libnpp"
+      "libcublas"
+      "libcufft"
+    ];
   documentation.nixos.enable = false;
   # sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
   boot = {

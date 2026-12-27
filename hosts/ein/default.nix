@@ -36,6 +36,15 @@
       ];
     };
   };
+  hardware = {
+    graphics.enable = true;
+    nvidia = {
+      branch = "legacy_580";
+      open = false;
+    };
+  };
+  services.xserver.videoDrivers = ["nvidia"];
+
   nixpkgs.config.cudaSupport = true;
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
@@ -45,6 +54,9 @@
       "libnpp"
       "libcublas"
       "libcufft"
+      "nvidia-x11"
+      "nvidia-settings"
+      "nvidia-kernel-modules"
     ];
   documentation.nixos.enable = false;
   # sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
@@ -93,6 +105,17 @@
       device = "/dev/dri/by-path/pci-0000:01:00.0-render";
     };
   };
+
+  # hardwareAcceleration only whitelists the configured `device` in the service's
+  # DeviceAllow cgroup; NVENC needs the nvidia char devices too, otherwise ffmpeg's
+  # cuInit fails with CUDA_ERROR_NO_DEVICE.
+  systemd.services.jellyfin.serviceConfig.DeviceAllow = [
+    "/dev/nvidia0 rw"
+    "/dev/nvidiactl rw"
+    "/dev/nvidia-modeset rw"
+    "/dev/nvidia-uvm rw"
+    "/dev/nvidia-uvm-tools rw"
+  ];
   users.groups.media = {};
 
   services.cloudflare-dyndns = {

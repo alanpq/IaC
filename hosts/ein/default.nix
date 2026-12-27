@@ -11,8 +11,13 @@
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disko.nix
     ./hardware-configuration.nix
+
+    ../../modules/tailscale.nix
+
     ../../modules/caddy.nix
     ../../modules/jellyfin.nix
+
+    ../../modules/node_exporter.nix
   ];
 
   nix = {

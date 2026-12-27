@@ -13,6 +13,8 @@
     ./disk-config.nix
     ./hardware-configuration.nix
 
+    ../../modules/tailscale.nix
+
     ../../modules/immich.nix
     ../../modules/vaultwarden.nix
     ../../modules/fail2ban.nix
@@ -46,11 +48,6 @@
   services.openssh.enable = true;
   sops.defaultSopsFile = ./secrets.yaml;
 
-  services.tailscale = {
-    enable = true;
-    useRoutingFeatures = "server";
-    extraSetFlags = ["--ssh"];
-  };
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;
   };

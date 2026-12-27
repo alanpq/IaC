@@ -18,6 +18,7 @@
     ../../modules/jellyfin.nix
 
     ../../modules/node_exporter.nix
+    ../../modules/nvidia_exporter.nix
   ];
 
   nix = {

@@ -102,6 +102,7 @@
   networking = {
     hostName = "ein";
     firewall.allowedTCPPorts = [80 443 22];
+    nftables.enable = true;
   };
   users.users.root.password = "";
   users.users.root.openssh.authorizedKeys.keys = [

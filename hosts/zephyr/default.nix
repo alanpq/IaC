@@ -38,6 +38,14 @@
         }
       ];
     }
+    {
+      job_name = "ein-gpu";
+      static_configs = [
+        {
+          targets = ["ein:9835"];
+        }
+      ];
+    }
   ];
 
   virtualisation.podman = {

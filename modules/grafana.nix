@@ -88,6 +88,8 @@ in {
       extraFlags = [
         "--web.enable-remote-write-receiver"
       ];
+
+      globalConfig.scrape_interval = "15s";
     };
 
     alloy = {
